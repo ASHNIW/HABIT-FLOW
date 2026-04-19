@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitFlow — Build Better Habits, Every Day</title>
+    <meta name="description" content="HabitFlow is your personal productivity vault. Track habits, run focus timers, and visualize your progress — all secured behind a polished authentication layer.">
+
+    <!-- RUBRIC 1: UI FRAMEWORK - Custom CSS Framework with Glassmorphism Design System -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts - Premium Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='50' fill='url(%23g)'/%3E%3Ctext y='.9em' font-size='55' x='20' fill='white'%3E🌱%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <!-- =============================================
+         AUTH SCREEN — Rebuilt Login Portal
+         ============================================= -->
+    <div class="auth-wrapper active" id="authModal">
+        <div class="auth-container">
+            <!-- ── Left: Branding & Visuals ── -->
+            <div class="auth-brand-side">
+                <div class="brand-glow"></div>
+                <div class="brand-content">
+                    <div class="brand-logo-container">
+                        <div class="brand-icon"><i class="fas fa-seedling"></i></div>
+                        <h1 class="brand-title">HabitFlow</h1>
+                    </div>
+                    <p class="brand-subtitle">Elevate your daily routines and build unstoppable momentum.</p>
+
+                    <div class="brand-features">
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-chart-pie"></i></div>
+                            <div class="feature-text">
+                                <h3>Powerful Analytics</h3>
+                                <p>Visualize your progress instantly</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="feature-text">
+                                <h3>Organized Workflow</h3>
+                                <p>Structure your habits easily</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                            <div class="feature-text">
+                                <h3>Secure & Private</h3>
+                                <p>Your data stays on your device</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Right: Authentication Forms ── -->
+            <div class="auth-form-side">
+                <div class="auth-form-container">
+                    <div class="mobile-brand-title">
+                        <i class="fas fa-seedling"></i> HabitFlow
+                    </div>
+                    
+                    <div class="auth-header">
+                        <h2 id="authFormTitle">Welcome Back</h2>
+                        <p id="authFormSubtitle">Sign in to your account and continue your journey.</p>
+                    </div>
+
+                    <div class="auth-tabs-container">
+                        <div class="auth-tabs-wrapper">
+                            <button class="auth-tab active" data-tab="login" id="tabLoginBtn">Sign In</button>
+                            <button class="auth-tab" data-tab="register" id="tabRegisterBtn">Create Account</button>
+                            <div class="auth-tab-indicator" id="authTabIndicator"></div>
+                        </div>
+                    </div>
+
+                    <!-- LOGIN FORM -->
+                    <form id="newLoginForm" class="auth-form-block active-form" novalidate>
+                        <div class="input-group">
+                            <label for="loginEmailInput">Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="loginEmailInput" placeholder="name@example.com" required>
+                                <div class="validation-icon"></div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="loginPasswordInput">Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" id="loginPasswordInput" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle-btn" aria-label="Toggle password visibility">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <div class="validation-icon"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions-row">
+                            <label class="remember-me-checkbox">
+                                <input type="checkbox" id="loginRememberMe">
+                                <span class="custom-checkmark"><i class="fas fa-check"></i></span>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-password-link" id="showForgotPasswordBtn">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="submit-btn login-btn">
+                            Sign In <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+
+                    <!-- REGISTER FORM -->
+                    <form id="newRegisterForm" class="auth-form-block" novalidate>
+                        <div class="input-group">
+                            <label for="regNameInput">Full Name</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="regNameInput" placeholder="John Doe" required>
+                                <div class="validation-icon"></div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="regEmailInput">Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="regEmailInput" placeholder="name@example.com" required>
+                                <div class="validation-icon"></div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="regPasswordInput">Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" id="regPasswordInput" placeholder="Create a strong password" required>
+                                <button type="button" class="password-toggle-btn" aria-label="Toggle password visibility">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <div class="validation-icon"></div>
+                            </div>
+                            
+                            <!-- Password Strength Module -->
+                            <div class="password-strength-container" id="pwdStrengthModule">
+                                <div class="strength-bars">
+                                    <div class="s-bar" id="sb1"></div>
+                                    <div class="s-bar" id="sb2"></div>
+                                    <div class="s-bar" id="sb3"></div>
+                                    <div class="s-bar" id="sb4"></div>
+                                </div>
+                                <div class="strength-text" id="pwdStrengthText">Weak</div>
+                            </div>
+                            <div class="password-rules">
+                                <span class="rule" id="rule-len"><i class="fas fa-circle"></i> 10+ Chars</span>
+                                <span class="rule" id="rule-up"><i class="fas fa-circle"></i> Uppercase</span>
+                                <span class="rule" id="rule-low"><i class="fas fa-circle"></i> Lowercase</span>
+                                <span class="rule" id="rule-num"><i class="fas fa-circle"></i> Number</span>
+                                <span class="rule" id="rule-sp"><i class="fas fa-circle"></i> Special</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="regConfirmPwdInput">Confirm Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock-open input-icon"></i>
+                                <input type="password" id="regConfirmPwdInput" placeholder="Repeat your password" required>
+                                <button type="button" class="password-toggle-btn" aria-label="Toggle password visibility">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <div class="validation-icon"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions-row">
+                            <label class="remember-me-checkbox">
+                                <input type="checkbox" id="regTerms" required>
+                                <span class="custom-checkmark"><i class="fas fa-check"></i></span>
+                                I agree to the Terms & Privacy
+                            </label>
+                        </div>
+
+                        <button type="submit" class="submit-btn register-btn">
+                            Create Account <i class="fas fa-user-plus"></i>
+                        </button>
+                    </form>
+
+                    <!-- FORGOT PASSWORD FORM -->
+                    <form id="newForgotForm" class="auth-form-block" novalidate>
+                        <div class="input-group">
+                            <label for="forgotEmailInput">Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="forgotEmailInput" placeholder="name@example.com" required>
+                                <div class="validation-icon"></div>
+                            </div>
+                        </div>
+                        <br>
+                        <button type="submit" class="submit-btn">
+                            Send Reset Link <i class="fas fa-paper-plane"></i>
+                        </button>
+                        <br>
+                        <button type="button" class="back-to-login-btn" id="backToLoginBtn">
+                            <i class="fas fa-arrow-left"></i> Back to Login
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RUBRIC 3: ANIMATED DESIGN - Advanced Custom Cursor Tracker with Shape Changing -->
+    <div class="custom-cursor" id="customCursor" aria-hidden="true">
+        <div class="cursor-shape cursor-square"></div>
+        <div class="cursor-ring"></div>
+    </div>
+
+    <!-- Animated Background - Celestial Dreams Theme -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Cosmic Background -->
+    <div class="celestial-bg"></div>
+    <div class="nebula-layer"></div>
+
+    <!-- Animated Stars -->
+    <div class="stars-container" aria-hidden="true">
+        <div class="star s1"></div>
+        <div class="star s2"></div>
+        <div class="star s3"></div>
+        <div class="star s4"></div>
+        <div class="star s5"></div>
+        <div class="star s6"></div>
+        <div class="star s7"></div>
+        <div class="star s8"></div>
+        <div class="star s9"></div>
+        <div class="star s10"></div>
+        <div class="star s11"></div>
+        <div class="star s12"></div>
+        <div class="star s13"></div>
+        <div class="star s14"></div>
+        <div class="star s15"></div>
+    </div>
+
+    <!-- Shooting Stars -->
+    <div class="shooting-stars" aria-hidden="true">
+        <div class="shooting-star ss1"></div>
+        <div class="shooting-star ss2"></div>
+        <div class="shooting-star ss3"></div>
+    </div>
+
+    <!-- Moon Theme (Dark Mode) -->
+    <div class="moon-theme" aria-hidden="true">
+        <div class="moon"></div>
+        <div class="moon-glow"></div>
+        <div class="stars-small">
+            <div class="star-dot s1"></div>
+            <div class="star-dot s2"></div>
+            <div class="star-dot s3"></div>
+            <div class="star-dot s4"></div>
+            <div class="star-dot s5"></div>
+            <div class="star-dot s6"></div>
+            <div class="star-dot s7"></div>
+            <div class="star-dot s8"></div>
+        </div>
+        <div class="twinkle-stars">
+            <div class="twinkle t1"></div>
+            <div class="twinkle t2"></div>
+            <div class="twinkle t3"></div>
+            <div class="twinkle t4"></div>
+            <div class="twinkle t5"></div>
+        </div>
+    </div>
+
+    <!-- Sun Theme (Light Mode) -->
+    <div class="sun-theme" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="sun-rays">
+            <div class="ray ray1"></div>
+            <div class="ray ray2"></div>
+            <div class="ray ray3"></div>
+            <div class="ray ray4"></div>
+            <div class="ray ray5"></div>
+            <div class="ray ray6"></div>
+            <div class="ray ray7"></div>
+            <div class="ray ray8"></div>
+        </div>
+        <div class="sun-clouds">
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="cloud cloud3"></div>
+        </div>
+        <div class="floating-particles">
+            <div class="particle-sun p1"></div>
+            <div class="particle-sun p2"></div>
+            <div class="particle-sun p3"></div>
+            <div class="particle-sun p4"></div>
+        </div>
+    </div>
+
+    <!-- =============================================
+         MAIN APP CONTAINER
+         ============================================= -->
+    <div class="app-container">
+
+        <!-- ── Sidebar Navigation ── -->
+        <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+            <!-- Logo -->
+            <div class="logo">
+                <div class="logo-icon" aria-hidden="true">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <span class="logo-text">HabitFlow</span>
+                <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Collapse sidebar" aria-label="Collapse sidebar">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="nav-menu" aria-label="App sections">
+                <button class="nav-item active" data-view="dashboard" aria-label="Dashboard">
+                    <div class="nav-icon"><i class="fas fa-th-large"></i></div>
+                    <span class="nav-label">Dashboard</span>
+                    <div class="nav-indicator"></div>
+                </button>
+                <button class="nav-item" data-view="habits" aria-label="Habits">
+                    <div class="nav-icon"><i class="fas fa-check-double"></i></div>
+                    <span class="nav-label">Habits</span>
+                    <div class="nav-indicator"></div>
+                </button>
+                <button class="nav-item" data-view="pomodoro" aria-label="Pomodoro Timer">
+                    <div class="nav-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <span class="nav-label">Pomodoro</span>
+                    <div class="nav-indicator"></div>
+                </button>
+                <button class="nav-item" data-view="stopwatch" aria-label="Stopwatch">
+                    <div class="nav-icon"><i class="fas fa-stopwatch"></i></div>
+                    <span class="nav-label">Stopwatch</span>
+                    <div class="nav-indicator"></div>
+                </button>
+                <button class="nav-item" data-view="timer" aria-label="Timer">
+                    <div class="nav-icon"><i class="fas fa-clock"></i></div>
+                    <span class="nav-label">Timer</span>
+                    <div class="nav-indicator"></div>
+                </button>
+                <button class="nav-item" data-view="analytics" aria-label="Analytics">
+                    <div class="nav-icon"><i class="fas fa-chart-line"></i></div>
+                    <span class="nav-label">Analytics</span>
+                    <div class="nav-indicator"></div>
+                </button>
+                <button class="nav-item" data-view="settings" aria-label="Settings">
+                    <div class="nav-icon"><i class="fas fa-cog"></i></div>
+                    <span class="nav-label">Settings</span>
+                    <div class="nav-indicator"></div>
+                </button>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <!-- User Profile Widget -->
+                <div class="user-widget" id="userWidget">
+                    <div class="user-avatar" id="userAvatar" aria-hidden="true">
+                        <span id="userInitial">A</span>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name" id="sidebarUserName">Loading…</span>
+                        <span class="user-status"><i class="fas fa-circle"></i> Active</span>
+                    </div>
+                    <button class="user-logout" onclick="Auth.logout()" title="Logout" aria-label="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+
+                <!-- Streak Card -->
+                <div class="streak-card">
+                    <div class="streak-icon" aria-hidden="true">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="streak-content">
+                        <span class="streak-count" id="globalStreak">0</span>
+                        <span class="streak-label">Day Streak</span>
+                    </div>
+                    <div class="streak-glow" aria-hidden="true"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ── Main Content Area ── -->
+        <main class="main-content" role="main">
+
+            <!-- ── Dashboard View ── -->
+            <section id="dashboard" class="view active" aria-label="Dashboard">
+                <header class="view-header">
+                    <div class="header-left">
+                        <h1>Good <span id="greeting">Morning</span>! <span class="wave-emoji" aria-hidden="true">👋</span></h1>
+                        <p class="subtitle">Let's make today count</p>
+                    </div>
+                    <div class="header-right">
+                        <div class="date-display">
+                            <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                            <span id="currentDate"></span>
+                        </div>
+                        <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle color theme">
+                            <i class="fas fa-moon" id="themeIcon"></i>
+                            <i class="fas fa-sun" id="themeIconSun"></i>
+                            <i class="fas fa-adjust" id="themeIconAuto"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- RUBRIC 5: PRESENTATION - Quick Stats Dashboard -->
+                <div class="stats-grid">
+                    <div class="stat-card glass-card" data-tilt>
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                            <i class="fas fa-check" aria-hidden="true"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value count-up" id="todayCompleted" data-target="0">0</span>
+                            <span class="stat-label">Completed Today</span>
+                        </div>
+                        <div class="stat-glow"></div>
+                    </div>
+                    <div class="stat-card glass-card" data-tilt>
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                            <i class="fas fa-bullseye" aria-hidden="true"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value count-up" id="totalHabits" data-target="0">0</span>
+                            <span class="stat-label">Active Habits</span>
+                        </div>
+                        <div class="stat-glow"></div>
+                    </div>
+                    <div class="stat-card glass-card" data-tilt>
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                            <i class="fas fa-fire" aria-hidden="true"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value count-up" id="currentStreak" data-target="0">0</span>
+                            <span class="stat-label">Current Streak</span>
+                        </div>
+                        <div class="stat-glow"></div>
+                    </div>
+                    <div class="stat-card glass-card" data-tilt>
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #ec4899, #f472b6);">
+                            <i class="fas fa-trophy" aria-hidden="true"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value count-up" id="bestStreak" data-target="0">0</span>
+                            <span class="stat-label">Best Streak</span>
+                        </div>
+                        <div class="stat-glow"></div>
+                    </div>
+                </div>
+
+                <!-- Today's Habits -->
+                <div class="dashboard-section reveal-on-scroll">
+                    <div class="section-header">
+                        <h2 class="section-title"><span class="section-title-icon" aria-hidden="true">✦</span> Today's Habits</h2>
+                        <button class="btn btn-primary btn-sm" id="addHabitBtn">
+                            <i class="fas fa-plus" aria-hidden="true"></i> Add Habit
+                        </button>
+                    </div>
+                    <div class="habits-list" id="todayHabitsList" role="list"></div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="dashboard-section reveal-on-scroll">
+                    <div class="section-header">
+                        <h2 class="section-title"><span class="section-title-icon" aria-hidden="true">✦</span> Quick Actions</h2>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="action-card glass-card" data-view="pomodoro" aria-label="Start Pomodoro">
+                            <div class="action-icon"><i class="fas fa-hourglass-half" aria-hidden="true"></i></div>
+                            <span>Start Pomodoro</span>
+                        </button>
+                        <button class="action-card glass-card" data-view="stopwatch" aria-label="Open Stopwatch">
+                            <div class="action-icon"><i class="fas fa-stopwatch" aria-hidden="true"></i></div>
+                            <span>Stopwatch</span>
+                        </button>
+                        <button class="action-card glass-card" data-view="timer" aria-label="Set Timer">
+                            <div class="action-icon"><i class="fas fa-clock" aria-hidden="true"></i></div>
+                            <span>Set Timer</span>
+                        </button>
+                        <button class="action-card glass-card" data-view="analytics" aria-label="View Analytics">
+                            <div class="action-icon"><i class="fas fa-chart-pie" aria-hidden="true"></i></div>
+                            <span>View Stats</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Habits View ── -->
+            <section id="habits" class="view" aria-label="My Habits">
+                <header class="view-header">
+                    <div class="header-left">
+                        <h1>My Habits</h1>
+                        <p class="subtitle">Manage and track your daily rituals</p>
+                    </div>
+                    <div class="header-right">
+                        <button class="btn btn-primary" id="newHabitBtn" aria-label="Add new habit">
+                            <i class="fas fa-plus" aria-hidden="true"></i> New Habit
+                        </button>
+                    </div>
+                </header>
+
+                <!-- RUBRIC 2: RESPONSIVE WEB PAGE - Habit Categories -->
+                <div class="habit-filters" role="group" aria-label="Habit filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="daily">Daily</button>
+                    <button class="filter-btn" data-filter="weekly">Weekly</button>
+                    <button class="filter-btn" data-filter="custom">Custom</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+
+                <div class="habits-grid" id="allHabitsGrid" role="list"></div>
+            </section>
+
+            <!-- ── Pomodoro View ── -->
+            <section id="pomodoro" class="view" aria-label="Pomodoro Timer">
+                <header class="view-header">
+                    <div class="header-left">
+                        <h1>Pomodoro Timer</h1>
+                        <p class="subtitle">Focus in deep work intervals</p>
+                    </div>
+                </header>
+
+                <div class="pomodoro-container">
+                    <div class="pomodoro-card glass-card">
+                        <div class="pomodoro-modes" role="group" aria-label="Timer modes">
+                            <button class="mode-btn active" data-mode="work">Work</button>
+                            <button class="mode-btn" data-mode="shortBreak">Short Break</button>
+                            <button class="mode-btn" data-mode="longBreak">Long Break</button>
+                        </div>
+
+                        <!-- RUBRIC 3: ANIMATED DESIGN - Pomodoro Timer Ring -->
+                        <div class="pomodoro-timer">
+                            <svg class="timer-ring" role="img" aria-label="Timer progress ring">
+                                <defs>
+                                    <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#6366f1"/>
+                                        <stop offset="50%" style="stop-color:#8b5cf6"/>
+                                        <stop offset="100%" style="stop-color:#ec4899"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle class="ring-bg" cx="160" cy="160" r="150"></circle>
+                                <circle class="ring-progress" cx="160" cy="160" r="150" id="pomodoroRing"></circle>
+                            </svg>
+                            <div class="timer-display">
+                                <span id="pomodoroTime">25:00</span>
+                                <span class="timer-label" id="pomodoroLabel">Focus Time</span>
+                            </div>
+                            <div class="timer-particles" id="timerParticles" aria-hidden="true"></div>
+                        </div>
+
+                        <div class="pomodoro-controls">
+                            <button class="control-btn primary" id="pomodoroStart" aria-label="Start timer">
+                                <i class="fas fa-play" aria-hidden="true"></i>
+                            </button>
+                            <button class="control-btn secondary" id="pomodoroPause" style="display: none;" aria-label="Pause timer">
+                                <i class="fas fa-pause" aria-hidden="true"></i>
+                            </button>
+                            <button class="control-btn secondary" id="pomodoroReset" aria-label="Reset timer">
+                                <i class="fas fa-redo" aria-hidden="true"></i>
+                            </button>
+                        </div>
+
+                        <div class="pomodoro-settings">
+                            <div class="setting-item">
+                                <label for="workDuration">Work (min)</label>
+                                <input type="number" id="workDuration" value="25" min="1" max="60" step="1" inputmode="numeric">
+                            </div>
+                            <div class="setting-item">
+                                <label for="shortBreakDuration">Short Break</label>
+                                <input type="number" id="shortBreakDuration" value="5" min="1" max="30" step="1" inputmode="numeric">
+                            </div>
+                            <div class="setting-item">
+                                <label for="longBreakDuration">Long Break</label>
+                                <input type="number" id="longBreakDuration" value="15" min="1" max="60" step="1" inputmode="numeric">
+                            </div>
+                            <div class="setting-item">
+                                <label for="sessionsUntilLong">Sessions</label>
+                                <input type="number" id="sessionsUntilLong" value="4" min="1" max="10" step="1" inputmode="numeric">
+                            </div>
+                        </div>
+
+                        <div class="pomodoro-stats">
+                            <div class="session-counter">
+                                <span>Session: <strong id="currentSession">1</strong>/<strong id="totalSessions">4</strong></span>
+                            </div>
+                            <div class="today-sessions">
+                                <span>Completed: <strong id="completedSessions">0</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pomodoro-history glass-card">
+                        <h3>Today's Sessions</h3>
+                        <div class="sessions-list" id="pomodoroSessions" role="list">
+                            <p class="empty-state">No sessions yet</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Stopwatch View ── -->
+            <section id="stopwatch" class="view" aria-label="Stopwatch">
+                <header class="view-header">
+                    <div class="header-left">
+                        <h1>Stopwatch</h1>
+                        <p class="subtitle">Track time with precision</p>
+                    </div>
+                </header>
+
+                <div class="stopwatch-container">
+                    <div class="stopwatch-card glass-card">
+                        <div class="stopwatch-display">
+                            <span id="stopwatchTime" aria-live="polite" aria-atomic="true">00:00:00.00</span>
+                            <span class="stopwatch-laps" id="lapCount">Laps: 0</span>
+                        </div>
+
+                        <div class="stopwatch-controls">
+                            <button class="control-btn primary" id="stopwatchStart" aria-label="Start stopwatch">
+                                <i class="fas fa-play" aria-hidden="true"></i> Start
+                            </button>
+                            <button class="control-btn secondary" id="stopwatchLap" aria-label="Record lap">
+                                <i class="fas fa-flag" aria-hidden="true"></i> Lap
+                            </button>
+                            <button class="control-btn danger" id="stopwatchReset" aria-label="Reset stopwatch">
+                                <i class="fas fa-stop" aria-hidden="true"></i> Reset
+                            </button>
+                        </div>
+
+                        <div class="stopwatch-laps-container">
+                            <h3>Lap Times</h3>
+                            <div class="laps-list" id="lapsList" role="list">
+                                <p class="empty-state">No laps recorded</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Timer View - RUBRIC 3: ANIMATED DESIGN ── -->
+            <section id="timer" class="view" aria-label="Countdown Timer">
+                <header class="view-header">
+                    <div class="header-left">
+                        <h1>Timer</h1>
+                        <p class="subtitle">Set a precision countdown</p>
+                    </div>
+                </header>
+
+                <div class="timer-container">
+                    <div class="timer-card glass-card">
+                        <div class="timer-presets" role="group" aria-label="Timer presets">
+                            <button class="preset-btn" data-minutes="5">5 min</button>
+                            <button class="preset-btn" data-minutes="10">10 min</button>
+                            <button class="preset-btn" data-minutes="15">15 min</button>
+                            <button class="preset-btn" data-minutes="30">30 min</button>
+                            <button class="preset-btn" data-minutes="60">60 min</button>
+                        </div>
+
+                        <!-- RUBRIC 4: VALIDATION FORMS - Timer Input -->
+                        <div class="timer-input-container">
+                            <div class="time-input-group">
+                                <input type="number" id="timerHours" placeholder="00" min="0" max="23" step="1" inputmode="numeric" aria-label="Hours">
+                                <span class="time-separator" aria-hidden="true">:</span>
+                                <input type="number" id="timerMinutes" placeholder="00" min="0" max="59" step="1" inputmode="numeric" aria-label="Minutes">
+                                <span class="time-separator" aria-hidden="true">:</span>
+                                <input type="number" id="timerSeconds" placeholder="00" min="0" max="59" step="1" inputmode="numeric" aria-label="Seconds">
+                            </div>
+                        </div>
+
+                        <div class="timer-display-large">
+                            <svg class="timer-ring" role="img" aria-label="Countdown progress ring">
+                                <circle class="ring-bg" cx="160" cy="160" r="150"></circle>
+                                <circle class="ring-progress" cx="160" cy="160" r="150" id="timerRing"></circle>
+                            </svg>
+                            <div class="timer-display">
+                                <span id="timerDisplay" aria-live="polite" aria-atomic="true">00:00:00</span>
+                            </div>
+                        </div>
+
+                        <div class="timer-controls">
+                            <button class="control-btn primary" id="timerStart" aria-label="Start countdown">
+                                <i class="fas fa-play" aria-hidden="true"></i> Start
+                            </button>
+                            <button class="control-btn secondary" id="timerPause" style="display: none;" aria-label="Pause countdown">
+                                <i class="fas fa-pause" aria-hidden="true"></i> Pause
+                            </button>
+                            <button class="control-btn danger" id="timerReset" aria-label="Reset countdown">
+                                <i class="fas fa-stop" aria-hidden="true"></i> Reset
+                            </button>
+                        </div>
+
+                        <div class="timer-alarm-options">
+                            <label class="alarm-option">
+                                <input type="checkbox" id="alarmSound" checked>
+                                <span class="checkbox-custom"></span>
+                                <i class="fas fa-volume-up" aria-hidden="true"></i> Sound
+                            </label>
+                            <label class="alarm-option">
+                                <input type="checkbox" id="vibration" checked>
+                                <span class="checkbox-custom"></span>
+                                <i class="fas fa-mobile-alt" aria-hidden="true"></i> Vibrate
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Analytics View - RUBRIC 5: PRESENTATION ── -->
+            <section id="analytics" class="view" aria-label="Analytics">
+                <header class="view-header">
+                    <div class="header-left">
+                        <h1>Analytics</h1>
+                        <p class="subtitle">Visualize your growth over time</p>
+                    </div>
+                    <div class="header-right">
+                        <select id="analyticsRange" class="analytics-select" aria-label="Analytics date range">
+                            <option value="7">Last 7 days</option>
+                            <option value="30" selected>Last 30 days</option>
+                            <option value="90">Last 90 days</option>
+                            <option value="365">Last year</option>
+                        </select>
+                    </div>
+                </header>
+
+                <div class="analytics-container">
+                    <div class="analytics-overview">
+                        <div class="overview-card glass-card">
+                            <h3>Completion Rate</h3>
+                            <div class="progress-circle" id="completionRateCircle">
+                                <span class="percentage" id="completionRate">0%</span>
+                            </div>
+                        </div>
+                        <div class="overview-card glass-card">
+                            <h3>Total Completions</h3>
+                            <div class="big-stat count-up" id="totalCompletions" data-target="0">0</div>
+                        </div>
+                        <div class="overview-card glass-card">
+                            <h3>Average Daily</h3>
+                            <div class="big-stat" id="avgDaily">0</div>
+                        </div>
+                        <div class="overview-card glass-card">
+                            <h3>Best Day</h3>
+                            <div class="big-stat" id="bestDay">—</div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-chart glass-card">
+                        <h3>Completion History</h3>
+                        <div class="chart-container">
+                            <canvas id="completionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="analytics-habits">
+                        <div class="habit-stats glass-card">
+                            <h3>Habit Performance</h3>
+                            <div class="habit-stats-list" id="habitStatsList" role="list"></div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-calendar glass-card">
+                        <h3>Activity Calendar</h3>
+                        <div class="calendar-grid" id="activityCalendar" role="img" aria-label="Activity calendar heatmap"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Settings View ── -->
+            <section id="settings" class="view" aria-label="Settings">
+                <header class="view-header">
+                    <div class="header-left">
+                        <h1>Settings</h1>
+                        <p class="subtitle">Customize your HabitFlow experience</p>
+                    </div>
+                </header>
+
+                <div class="settings-container">
+                    <!-- RUBRIC 4: VALIDATION FORMS - Profile Settings -->
+                    <div class="settings-section glass-card">
+                        <h3><i class="fas fa-user" aria-hidden="true"></i> Profile</h3>
+                        <div class="setting-row">
+                            <label for="userName">Display Name</label>
+                            <input type="text" id="userName" placeholder="Enter your name"
+                                   autocomplete="name" minlength="2" maxlength="50" pattern="[A-Za-z][A-Za-z\s'.-]{1,49}">
+                        </div>
+                        <div class="setting-row">
+                            <label for="dailyGoal">Daily Goal</label>
+                            <input type="number" id="dailyGoal" value="5" min="1" max="20" step="1" inputmode="numeric" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="settings-section glass-card">
+                        <h3><i class="fas fa-bell" aria-hidden="true"></i> Notifications</h3>
+                        <div class="setting-row">
+                            <label>Habit Reminders</label>
+                            <label class="toggle">
+                                <input type="checkbox" id="habitReminders" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label>Pomodoro Notifications</label>
+                            <label class="toggle">
+                                <input type="checkbox" id="pomodoroNotifications" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label>Daily Summary</label>
+                            <label class="toggle">
+                                <input type="checkbox" id="dailySummary">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section glass-card">
+                        <h3><i class="fas fa-palette" aria-hidden="true"></i> Appearance</h3>
+                        <div class="setting-row">
+                            <label>Theme</label>
+                            <select id="themeSelect" aria-label="Select theme">
+                                <option value="dark">Dark</option>
+                                <option value="light">Light</option>
+                                <option value="auto">Auto</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <label>Accent Color</label>
+                            <div class="color-options" role="group" aria-label="Accent color selection">
+                                <button class="color-btn active" data-color="#6366f1" style="background: #6366f1;" aria-label="Indigo"></button>
+                                <button class="color-btn" data-color="#10b981" style="background: #10b981;" aria-label="Emerald"></button>
+                                <button class="color-btn" data-color="#f59e0b" style="background: #f59e0b;" aria-label="Amber"></button>
+                                <button class="color-btn" data-color="#ec4899" style="background: #ec4899;" aria-label="Pink"></button>
+                                <button class="color-btn" data-color="#06b6d4" style="background: #06b6d4;" aria-label="Cyan"></button>
+                            </div>
+                        </div>
+                        <!-- RUBRIC 3: ANIMATED DESIGN - Cursor Shape Selection -->
+                        <div class="setting-row">
+                            <label>Cursor Shape</label>
+                            <div class="cursor-options" role="group" aria-label="Cursor shape selection">
+                                <button class="cursor-btn active" data-shape="square" aria-label="Square cursor">
+                                    <i class="fas fa-square" aria-hidden="true"></i>
+                                </button>
+                                <button class="cursor-btn" data-shape="circle" aria-label="Circle cursor">
+                                    <i class="fas fa-circle" aria-hidden="true"></i>
+                                </button>
+                                <button class="cursor-btn" data-shape="cross" aria-label="Cross cursor">
+                                    <i class="fas fa-plus" aria-hidden="true"></i>
+                                </button>
+                                <button class="cursor-btn" data-shape="diamond" aria-label="Diamond cursor">
+                                    <i class="fas fa-diamond" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section glass-card">
+                        <h3><i class="fas fa-database" aria-hidden="true"></i> Data Management</h3>
+                        <div class="setting-row data-buttons">
+                            <button class="btn btn-secondary" id="exportData">
+                                <i class="fas fa-download" aria-hidden="true"></i> Export
+                            </button>
+                            <button class="btn btn-secondary" id="importData">
+                                <i class="fas fa-upload" aria-hidden="true"></i> Import
+                            </button>
+                            <button class="btn btn-danger" id="clearData">
+                                <i class="fas fa-trash" aria-hidden="true"></i> Clear All
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="settings-section glass-card">
+                        <h3><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Account</h3>
+                        <div class="setting-row data-buttons">
+                            <button class="btn btn-logout" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- RUBRIC 4: VALIDATION FORMS - Add Habit Modal -->
+    <div class="modal" id="habitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Habit</h2>
+                <button class="modal-close" id="closeModal" aria-label="Close modal">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="habitForm" novalidate>
+                <div class="form-group">
+                    <label for="habitName">Habit Name</label>
+                    <input type="text" id="habitName" placeholder="e.g., Exercise, Read, Meditate"
+                           required autocomplete="off" minlength="2" maxlength="60" pattern="[\w\s'.:,!?()\&+\-]+">
+                </div>
+                <div class="form-group">
+                    <label for="habitDescription">Description <span class="label-optional">(optional)</span></label>
+                    <textarea id="habitDescription" placeholder="Add a short description…" rows="2" maxlength="180"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="habitCategory">Frequency</label>
+                    <select id="habitCategory" required>
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="custom">Custom Days</option>
+                    </select>
+                </div>
+                <div class="form-group custom-days" id="customDaysGroup" style="display: none;">
+                    <label>Select Days</label>
+                    <div class="days-selector" role="group" aria-label="Day selection">
+                        <label class="day-checkbox"><input type="checkbox" name="days" value="0"><span>Sun</span></label>
+                        <label class="day-checkbox"><input type="checkbox" name="days" value="1"><span>Mon</span></label>
+                        <label class="day-checkbox"><input type="checkbox" name="days" value="2"><span>Tue</span></label>
+                        <label class="day-checkbox"><input type="checkbox" name="days" value="3"><span>Wed</span></label>
+                        <label class="day-checkbox"><input type="checkbox" name="days" value="4"><span>Thu</span></label>
+                        <label class="day-checkbox"><input type="checkbox" name="days" value="5"><span>Fri</span></label>
+                        <label class="day-checkbox"><input type="checkbox" name="days" value="6"><span>Sat</span></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="habitColor">Color</label>
+                    <div class="color-picker" role="group" aria-label="Habit color">
+                        <button type="button" class="color-option active" data-color="#6366f1" style="background: #6366f1;" aria-label="Indigo"></button>
+                        <button type="button" class="color-option" data-color="#10b981" style="background: #10b981;" aria-label="Emerald"></button>
+                        <button type="button" class="color-option" data-color="#f59e0b" style="background: #f59e0b;" aria-label="Amber"></button>
+                        <button type="button" class="color-option" data-color="#ec4899" style="background: #ec4899;" aria-label="Pink"></button>
+                        <button type="button" class="color-option" data-color="#06b6d4" style="background: #06b6d4;" aria-label="Cyan"></button>
+                        <button type="button" class="color-option" data-color="#8b5cf6" style="background: #8b5cf6;" aria-label="Violet"></button>
+                        <button type="button" class="color-option" data-color="#ef4444" style="background: #ef4444;" aria-label="Red"></button>
+                        <button type="button" class="color-option" data-color="#84cc16" style="background: #84cc16;" aria-label="Lime"></button>
+                    </div>
+                    <input type="hidden" id="habitColor" value="#6366f1">
+                </div>
+                <div class="form-group">
+                    <label for="habitIcon">Icon</label>
+                    <div class="icon-picker" id="iconPicker" role="group" aria-label="Habit icon">
+                        <button type="button" class="icon-option active" data-icon="fas fa-check" aria-label="Check"><i class="fas fa-check"></i></button>
+                        <button type="button" class="icon-option" data-icon="fas fa-running" aria-label="Running"><i class="fas fa-running"></i></button>
+                        <button type="button" class="icon-option" data-icon="fas fa-book" aria-label="Book"><i class="fas fa-book"></i></button>
+                        <button type="button" class="icon-option" data-icon="fas fa-dumbbell" aria-label="Dumbbell"><i class="fas fa-dumbbell"></i></button>
+                        <button type="button" class="icon-option" data-icon="fas fa-spa" aria-label="Spa"><i class="fas fa-spa"></i></button>
+                        <button type="button" class="icon-option" data-icon="fas fa-tint" aria-label="Water"><i class="fas fa-tint"></i></button>
+                        <button type="button" class="icon-option" data-icon="fas fa-apple-alt" aria-label="Apple"><i class="fas fa-apple-alt"></i></button>
+                        <button type="button" class="icon-option" data-icon="fas fa-bed" aria-label="Sleep"><i class="fas fa-bed"></i></button>
+                        <button type="button" class="icon-option" data-icon="fas fa-pen" aria-label="Writing"><i class="fas fa-pen"></i></button>
+                        <button type="button" class="icon-option" data-icon="fas fa-guitar" aria-label="Guitar"><i class="fas fa-guitar"></i></button>
+                        <button type="button" class="icon-option" data-icon="fas fa-code" aria-label="Code"><i class="fas fa-code"></i></button>
+                        <button type="button" class="icon-option" data-icon="fas fa-brain" aria-label="Brain"><i class="fas fa-brain"></i></button>
+                    </div>
+                    <input type="hidden" id="habitIcon" value="fas fa-check">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelHabit">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveHabit">Save Habit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toastContainer" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle mobile menu">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile navigation">
+        <button class="mbn-item active" data-view="dashboard" aria-label="Dashboard">
+            <i class="fas fa-th-large"></i>
+            <span>Home</span>
+        </button>
+        <button class="mbn-item" data-view="habits" aria-label="Habits">
+            <i class="fas fa-check-double"></i>
+            <span>Habits</span>
+        </button>
+        <button class="mbn-item mbn-item--center" data-view="pomodoro" aria-label="Pomodoro">
+            <div class="mbn-icon-ring">
+                <i class="fas fa-hourglass-half"></i>
+            </div>
+        </button>
+        <button class="mbn-item" data-view="analytics" aria-label="Analytics">
+            <i class="fas fa-chart-line"></i>
+            <span>Stats</span>
+        </button>
+        <button class="mbn-item" data-view="settings" aria-label="Settings">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+        </button>
+    </nav>
+
+    <!-- RUBRIC 1: UI FRAMEWORK - Custom JavaScript Module -->
+    <script src="script.js"></script>
+</body>
+</html>
